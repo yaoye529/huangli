@@ -219,12 +219,12 @@ def format_output(data):
     if data['peng_zu']:
         output.append(f"【彭祖百忌】{data['peng_zu']}")
     
-    # 调整宜和忌信息到彭祖百忌下面
-    output.append("")
-    if data['yi']:
-        output.append(f"✅ 宜：{data['yi']}")
-    if data['ji']:
-        output.append(f"❌ 忌：{data['ji']}")
+        # 调整宜和忌信息到彭祖百忌下面
+        output.append("")
+        if data['yi']:
+            output.append(f"✅ 宜：{data['yi']}")
+        if data['ji']:
+            output.append(f"❌ 忌：{data['ji']}")
     
         # 显示当前时辰的具体内容, 不显示"当前时辰吉凶宜忌："字样
         if data.get('times') and len(data['times']) > 0 and 'current_time' in data and data['current_time']:
@@ -258,9 +258,11 @@ def format_output(data):
                         else:
                             end_minute = (start_hour + 2) * 60
                         if current_hour_minute >= end_minute:
-                            output.append(f"当前时间：{now.strftime('%H:%M')}，已过{current_time}")
+                            # 移除当前时间提示
+                            pass
                         else:
-                            output.append(f"当前时间：{now.strftime('%H:%M')}，属于{current_time}")
+                            # 移除当前时间提示
+                            pass
                     break
 
         # 底部信息变量
